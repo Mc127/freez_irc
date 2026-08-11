@@ -1,9 +1,15 @@
 #pragma once
 
-#include "ACmd.hpp"
 #include "../Channel/Channel.hpp"
 #include "../client/Client.hpp"
+#include "ACmd.hpp"
+#include "Server.hpp"
 
+/// errors check later
+#define ERR_NOSUCHCHANNEL "403"
+#define ERR_NOTONCHANNEL "442"
+#define ERR_CHANOPRIVSNEEDED "482"
+#define ERR_NEEDMOREPARAMS "461"
 
 struct cmdCtx
 {
@@ -13,8 +19,16 @@ struct cmdCtx
     std::string lastArg;
 };
 
+struct ModeOperation 
+{
+    char action;        
+    char flag;          
+    std::string param;
+};
+
 class Client;
 class Channel;
+class Server;
 
 class ModeCmd : public ACmd
 {
@@ -23,6 +37,7 @@ class ModeCmd : public ACmd
     public:
         ModeCmd(Server &Server);
         void execute(cmdCtx &ctx);
+        bool Validation(cmdCtx &ctx, Channel *channel);
 };
 
 /*#pragma once

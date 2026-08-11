@@ -142,5 +142,5 @@ Channel* Client::findChannel(const std::string &name) const
 Client::~Client()
 {
     if (_fd != -1)
-        close(fd);
+        close(_fd);
 }
