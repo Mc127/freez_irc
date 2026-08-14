@@ -8,28 +8,28 @@ struct ModeOperation
     std::string param;
 };
 
+
 std::vector<ModeOperation>  parseModes(const std::string &modeString, const std::vector<std::string> &params)
 {
     std::vector<ModeOperation> mode;
     int i = 0, k = 0;
+    char currAction = '+';
 
     while (i < modeString.size())
     {
-        ModeOperation ModeOp;
         if (modeString[i] == '-' || modeString[i] == '+')
         {
-            ModeOp.action = modeString[i];
-            i++;
+            currAction = modeString[i++];
             continue;
         }
+
+        ModeOperation ModeOp;
+        ModeOp.action = currAction;
         ModeOp.flag = modeString[i];
         if (ModeOp.flag == 'o' || ModeOp.flag == 'k' || ModeOp.flag == 'l') 
         {
             if (k < params.size())
-            {
-                ModeOp.param = params[k];
-                k++;
-            }
+                ModeOp.param = params[k++];
             else
                 ModeOp.param.clear();
         }
@@ -41,7 +41,7 @@ std::vector<ModeOperation>  parseModes(const std::string &modeString, const std:
 
 int main()
 {
-    const std::string s("+i-o-l");
+    const std::string s("-i-o+l");
     std::vector<std::string> params;
     params.push_back(std::string("aben"));
     params.push_back(std::string("50"));
